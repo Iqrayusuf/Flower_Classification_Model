@@ -1,44 +1,41 @@
-# 🌸 Flower_Classification_Model
+# Flower Classification
 
-A deep learning-based image classification project that identifies different types of flowers using Convolutional Neural Networks (CNNs) built with TensorFlow and Keras.
+A convolutional neural network that recognises daisies, dandelions, roses, sunflowers and tulips from a photo, with a Streamlit app for trying your own images.
 
----
+**Built with:** Python, TensorFlow/Keras, Streamlit, Matplotlib
 
-## 🧠 Project Overview
+## Approach
 
-This project aims to classify flower species using a CNN trained on image data. The model can predict flower types based on uploaded images through a web interface.
+- 4,317 images in five classes, split 80/20 into training and validation.
+- Random flips, rotation and zoom to reduce overfitting.
+- Three convolution and pooling blocks, dropout, then a dense layer (about 4 million parameters), trained from scratch for 15 epochs.
 
----
+## Results
 
-## 🚀 Features
+| | Accuracy |
+|---|---|
+| Training | 76.8% |
+| Validation | **72.1%** |
 
-- Deep Learning model using TensorFlow & Keras
-- Trained `.h5` model included (`Flower_Recog_Model.h5`)
-- Jupyter Notebook for training and evaluation
-- `app.py` script to deploy model for inference
-- Folder structure for `Images`, `Samples`, and `Uploads`
-- Easily extendable with more flower classes
+Guessing at random would score about 20%. Validation accuracy was still rising slowly when training stopped, and the next step would be transfer learning with a pretrained network such as MobileNetV2.
 
----
+## Run it
 
-## 📁 Folder Structure
-Flower_Classification_Model/
-│
-├── .ipynb_checkpoints/ # Jupyter temp files
-├── Images/ # Dataset images
-├── Samples/ # Example input images
-├── upload/ # Upload directory for predictions
-├── app.py # Flask/Tkinter based interface (optional)
-├── Flower_Recog_Model.h5 # Trained deep learning model
-├── Flower_Recognition.ipynb # Jupyter notebook with training code
-└── README.md # Project documentation
-📚 Technologies Used
-Python
+```bash
+git clone https://github.com/Iqrayusuf/Flower_Classification_Model.git
+cd Flower_Classification_Model
+pip install tensorflow streamlit matplotlib
+streamlit run app.py
+```
 
-TensorFlow / Keras
+Try it with the photos in `Samples/`. The repo includes the image dataset, so cloning takes a while (about 290 MB).
 
-NumPy
+## Structure
 
-Matplotlib
-
-Jupyter Notebook
+```
+Images/                   dataset, one folder per flower
+Samples/                  test photos
+Flower_Recognition.ipynb  training
+Flower_Recog_Model.h5     trained model
+app.py                    Streamlit app
+```
